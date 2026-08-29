@@ -8,17 +8,17 @@ const CONFIG = {
 	childNickname: "Faidah",
 
 	// Nama orang tua (untuk kalimat "putri dari ...")
-	parentNames: "Bapak Rian Saputra & Ibu Dewi Anggraini",
+	parentNames: "Bapak Faisal & Ibu Nur Indah",
 
 	// Tanggal & waktu acara
 	// format tanggal: YYYY-MM-DD (dipakai untuk hitung mundur & format otomatis)
 	eventDate: "2026-09-14",
 	timeStart: "09:00",
-	timeEnd: "selesai",
+	timeEnd: "Selesai",
 	timezone: "WITA",
 
 	// Lokasi
-	venueName: "Kediaman Keluarga Bapak Rian Saputra",
+	venueName: "Kediaman Keluarga Bapak Faisal",
 	address: "Desa Barua, Kec. Eremerasa, Bantaeng, Sulawesi Selatan",
 	mapsUrl: "https://maps.app.goo.gl/aNx5hhDQAvSEd1QV6",
 

@@ -10,11 +10,16 @@ undangan/
 ├── generate.html        # Panel untuk membuat link per tamu
 ├── assets/
 │   ├── css/style.css
+│   ├── img/icons/        # ikon SVG (Twemoji, CC-BY 4.0)
 │   ├── js/config.js     # ⚠️ EDIT FILE INI untuk isi data acara
 │   ├── js/main.js       # logic halaman undangan
 │   └── js/generate.js   # logic pembuat link
 └── README.md
 ```
+
+## Kredit aset
+
+Ikon dekoratif menggunakan [Twemoji](https://twemoji.twitter.com/) (Twitter Emoji), berlisensi [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Disimpan lokal di `assets/img/icons/` sehingga situs tetap 100% statis tanpa memanggil layanan luar saat diakses.
 
 ## 1. Edit data acara
 

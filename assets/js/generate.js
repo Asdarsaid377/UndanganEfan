@@ -45,8 +45,12 @@
           <div class="result-item__link">${escapeHtml(item.url)}</div>
         </div>
         <div class="result-item__actions">
-          <button class="icon-btn" data-copy-index="${index}" title="Salin link">📋</button>
-          <a class="icon-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" title="Bagikan via WhatsApp">📲</a>
+          <button class="icon-btn" data-copy-index="${index}" title="Salin link">
+            <img class="icon icon--sm" src="assets/img/icons/clipboard.svg" alt="Salin" />
+          </button>
+          <a class="icon-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" title="Bagikan via WhatsApp">
+            <img class="icon icon--sm" src="assets/img/icons/mobile.svg" alt="Bagikan" />
+          </a>
         </div>
       `;
 
@@ -70,11 +74,12 @@
   function copyText(text, btnEl) {
     navigator.clipboard.writeText(text).then(() => {
       if (btnEl) {
-        const original = btnEl.textContent;
-        btnEl.textContent = "✅";
+        const icon = btnEl.querySelector("img");
+        const originalSrc = icon ? icon.getAttribute("src") : null;
+        if (icon) icon.setAttribute("src", "assets/img/icons/check.svg");
         btnEl.classList.add("copied");
         setTimeout(() => {
-          btnEl.textContent = original;
+          if (icon && originalSrc) icon.setAttribute("src", originalSrc);
           btnEl.classList.remove("copied");
         }, 1200);
       }
@@ -111,9 +116,16 @@
 
   copyAllBtn.addEventListener("click", () => {
     const all = generatedLinks.map((item) => `${item.name}: ${item.url}`).join("\n");
-    copyText(all, copyAllBtn);
-    copyAllBtn.textContent = "✅ Tersalin!";
-    setTimeout(() => (copyAllBtn.textContent = "📋 Salin Semua Link"), 1200);
+    const label = copyAllBtn.querySelector(".label");
+    navigator.clipboard.writeText(all).then(() => {
+      const icon = copyAllBtn.querySelector("img");
+      if (icon) icon.setAttribute("src", "assets/img/icons/check.svg");
+      if (label) label.textContent = "Tersalin!";
+      setTimeout(() => {
+        if (icon) icon.setAttribute("src", "assets/img/icons/clipboard.svg");
+        if (label) label.textContent = "Salin Semua Link";
+      }, 1200);
+    });
   });
 
   render();

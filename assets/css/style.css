@@ -42,6 +42,23 @@ img {
   display: block;
 }
 
+.icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.icon--lg {
+  width: 40px;
+  height: 40px;
+}
+
 /* ---------- layout shell ---------- */
 .app {
   max-width: 480px;
@@ -90,6 +107,32 @@ img {
   margin-bottom: 10px;
 }
 
+.cover__ornament-img {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.cover__corner {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  opacity: 0.35;
+}
+
+.cover__corner--tl {
+  top: 22px;
+  left: 18px;
+  transform: rotate(-15deg);
+}
+
+.cover__corner--br {
+  bottom: 22px;
+  right: 18px;
+  transform: rotate(20deg);
+}
+
 .cover__name {
   font-family: "Great Vibes", cursive;
   font-size: 56px;
@@ -123,6 +166,7 @@ img {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   border: none;
   border-radius: 999px;
@@ -130,6 +174,7 @@ img {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -254,8 +299,9 @@ img {
 }
 
 .card__icon {
-  font-size: 28px;
-  margin-bottom: 8px;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 8px;
 }
 
 .card__label {
@@ -461,13 +507,18 @@ img {
 }
 
 .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: none;
   background: var(--pink-100);
   color: var(--pink-700);
   border-radius: 10px;
   padding: 8px 10px;
   font-size: 13px;
+  font-family: inherit;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .icon-btn.copied {
