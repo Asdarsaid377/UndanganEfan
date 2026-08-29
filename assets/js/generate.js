@@ -19,6 +19,41 @@
     return url.toString();
   }
 
+  function formattedEventDate() {
+    const dt = new Date(CONFIG.eventDate + "T" + CONFIG.timeStart + ":00");
+    return dt.toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  // Pesan undangan islami yang elegan, dipakai untuk tombol salin & bagikan WhatsApp.
+  function buildInvitationMessage(name, url) {
+    const time = CONFIG.timeStart + (CONFIG.timeEnd ? " - " + CONFIG.timeEnd : "");
+    return [
+      "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+      "",
+      `Kepada Yth. Bapak/Ibu/Saudara/i *${name}*`,
+      "",
+      "Dengan mengucap syukur kehadirat Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir serta memberikan doa restu pada acara Khitanan ananda kami:",
+      "",
+      `*${CONFIG.childName}*`,
+      "",
+      `🗓️ ${formattedEventDate()}`,
+      `🕐 Pukul ${time} ${CONFIG.timezone || ""}`.trim(),
+      `📍 ${CONFIG.venueName}, ${CONFIG.address}`,
+      "",
+      "Berikut undangan digital lengkapnya, mohon dibuka ya:",
+      url,
+      "",
+      "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
+      "",
+      "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+    ].join("\n");
+  }
+
   function render() {
     resultList.innerHTML = "";
 
@@ -35,9 +70,7 @@
       const row = document.createElement("div");
       row.className = "result-item";
 
-      const waText = encodeURIComponent(
-        `Assalamu'alaikum ${item.name}, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Khitanan ${CONFIG.childNickname}. Berikut undangan digitalnya:\n${item.url}`
-      );
+      const waText = encodeURIComponent(buildInvitationMessage(item.name, item.url));
 
       row.innerHTML = `
         <div class="result-item__info">
@@ -45,7 +78,7 @@
           <div class="result-item__link">${escapeHtml(item.url)}</div>
         </div>
         <div class="result-item__actions">
-          <button class="icon-btn" data-copy-index="${index}" title="Salin link">
+          <button class="icon-btn" data-copy-index="${index}" title="Salin pesan undangan">
             <img class="icon icon--sm" src="assets/img/icons/clipboard.svg" alt="Salin" />
           </button>
           <a class="icon-btn" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" title="Bagikan via WhatsApp">
@@ -60,7 +93,8 @@
     resultList.querySelectorAll("[data-copy-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.getAttribute("data-copy-index"));
-        copyText(generatedLinks[idx].url, btn);
+        const item = generatedLinks[idx];
+        copyText(buildInvitationMessage(item.name, item.url), btn);
       });
     });
   }
@@ -115,7 +149,9 @@
   });
 
   copyAllBtn.addEventListener("click", () => {
-    const all = generatedLinks.map((item) => `${item.name}: ${item.url}`).join("\n");
+    const all = generatedLinks
+      .map((item) => buildInvitationMessage(item.name, item.url))
+      .join("\n\n— — — — —\n\n");
     const label = copyAllBtn.querySelector(".label");
     navigator.clipboard.writeText(all).then(() => {
       const icon = copyAllBtn.querySelector("img");
@@ -123,7 +159,7 @@
       if (label) label.textContent = "Tersalin!";
       setTimeout(() => {
         if (icon) icon.setAttribute("src", "assets/img/icons/clipboard.svg");
-        if (label) label.textContent = "Salin Semua Link";
+        if (label) label.textContent = "Salin Semua Pesan";
       }, 1200);
     });
   });
