@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Khitanan</title>
+  <meta name="description" content="Undangan digital khitanan" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== COVER / OPENING SCREEN ===== -->
+  <div class="cover" id="cover">
+    <div class="cover__eyebrow">The Circumcision Of</div>
+    <div class="cover__ornament">🌸</div>
+    <div class="cover__name" id="coverChildName">Keysha</div>
+
+    <div class="cover__guest-box">
+      <div class="cover__guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+      <div class="cover__guest-name" id="coverGuestName">Tamu Undangan</div>
+    </div>
+
+    <button class="btn btn-primary" id="openBtn">💌 Buka Undangan</button>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="app" id="app">
+
+    <!-- Hero -->
+    <section class="section">
+      <div class="section__eyebrow">Bismillahirrahmanirrahim</div>
+      <p class="verse" id="openingVerse"></p>
+      <div class="child-badge">🌷</div>
+      <div class="child-name" id="childNameMain">Keysha Aulia Ramadhani</div>
+      <div class="child-parents" id="childParents">Putri dari Bapak Rian &amp; Ibu Dewi</div>
+    </section>
+
+    <!-- Intro / undangan -->
+    <section class="section section--alt">
+      <div class="section__eyebrow">Assalamu'alaikum Wr. Wb.</div>
+      <p class="rsvp-name">
+        Kepada Yth. Bapak/Ibu/Saudara/i<br />
+        <strong id="guestNameIntro">Tamu Undangan</strong>
+      </p>
+      <p class="lead-text" id="invitationMessage"></p>
+    </section>
+
+    <!-- Event details -->
+    <section class="section">
+      <div class="section__eyebrow">Waktu &amp; Tempat</div>
+      <h2 class="section__title">Acara Khitanan</h2>
+      <div class="divider"></div>
+
+      <div class="card">
+        <div class="card__icon">📅</div>
+        <div class="card__label">Tanggal</div>
+        <div class="card__value" id="eventDateLong">-</div>
+      </div>
+
+      <div class="card">
+        <div class="card__icon">⏰</div>
+        <div class="card__label">Waktu</div>
+        <div class="card__value" id="eventTime">-</div>
+        <div class="card__sub" id="eventTimezone"></div>
+      </div>
+
+      <div class="card">
+        <div class="card__icon">📍</div>
+        <div class="card__label">Lokasi</div>
+        <div class="card__value" id="eventVenue">-</div>
+        <div class="card__sub" id="eventAddress"></div>
+        <a class="btn btn-outline btn-block" style="margin-top:14px" id="mapsLink" href="#" target="_blank" rel="noopener">
+          🗺️ Lihat Lokasi
+        </a>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown" id="countdown">
+        <div class="countdown__box"><div class="countdown__num" id="cdDays">00</div><div class="countdown__label">Hari</div></div>
+        <div class="countdown__box"><div class="countdown__num" id="cdHours">00</div><div class="countdown__label">Jam</div></div>
+        <div class="countdown__box"><div class="countdown__num" id="cdMinutes">00</div><div class="countdown__label">Menit</div></div>
+        <div class="countdown__box"><div class="countdown__num" id="cdSeconds">00</div><div class="countdown__label">Detik</div></div>
+      </div>
+    </section>
+
+    <!-- Closing + RSVP -->
+    <section class="section section--alt">
+      <div class="section__eyebrow">Doa &amp; Restu</div>
+      <p class="lead-text" id="closingMessage"></p>
+
+      <p class="rsvp-name" style="margin-top:24px">
+        Mohon doa restu &amp; kehadiran<br />
+        <strong id="guestNameRsvp">Tamu Undangan</strong>
+      </p>
+
+      <a class="btn btn-wa btn-block" id="waBtn" href="#" target="_blank" rel="noopener">
+        ✅ Konfirmasi Kehadiran via WhatsApp
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span class="font-script">Terima Kasih</span>
+      Atas doa &amp; restu yang diberikan.<br />
+      Undangan digital ini dibuat dengan ❤️
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

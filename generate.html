@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Link Undangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="gen-wrap">
+    <div class="gen-header">
+      <div class="section__eyebrow">Panel Tuan Rumah</div>
+      <h1>Buat Link Undangan</h1>
+      <p>Masukkan daftar nama tamu, lalu bagikan link personalnya masing-masing.</p>
+    </div>
+
+    <div class="field">
+      <label for="baseUrl">Alamat Website Undangan</label>
+      <input type="text" id="baseUrl" placeholder="https://nama-domain-kamu.vercel.app/" />
+      <small>Otomatis terisi sesuai alamat saat ini. Ubah jika perlu.</small>
+    </div>
+
+    <div class="field">
+      <label for="guestList">Daftar Nama Tamu</label>
+      <textarea id="guestList" placeholder="Satu nama per baris, contoh:&#10;Bapak Andi&#10;Ibu Sari &amp; Keluarga&#10;Keluarga Besar Ahmad"></textarea>
+      <small>Satu nama tamu per baris. Baris kosong akan diabaikan.</small>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="generateBtn">✨ Buat Link Undangan</button>
+
+    <div class="bulk-actions" id="bulkActions" style="display:none">
+      <button class="icon-btn" id="copyAllBtn">📋 Salin Semua Link</button>
+    </div>
+
+    <div class="result-list" id="resultList"></div>
+    <p class="empty-hint" id="emptyHint">Belum ada link dibuat. Isi form di atas lalu klik "Buat Link Undangan".</p>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/generate.js"></script>
+</body>
+</html>
